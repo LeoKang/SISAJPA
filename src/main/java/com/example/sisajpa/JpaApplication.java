@@ -1,5 +1,6 @@
 package com.example.sisajpa;
 
+import com.example.sisajpa.model.Member;
 import com.example.sisajpa.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
