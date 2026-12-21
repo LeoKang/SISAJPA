@@ -20,40 +20,73 @@ public class JpaApplication implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        memberRepository.save(Member.builder()
+//        memberRepository.save(Member.builder()
+//                .name("윤서준")
+//                .email("SeojunYoon@hanbit.co.kr")
+//                .age(10).build());
+//        memberRepository.save(Member.builder()
+//                .name("윤광철")
+//                .email("KwangcheolYoon@hanbit.co.kr")
+//                .age(43).build());
+//
+//
+//        List<Member> m = memberRepository.findByName("윤광철");
+//        for (int i = 0; i < m.size(); i++) {
+//            log.info(m.get(i).getName());
+//        }
+//
+//        List<Member> members = memberRepository.searchByName("윤광철");
+//        for (Member m2 : members) {
+//            log.info(m2.getName());
+//        }
+//
+//        Example<Member> example = Example.of(
+//                Member.builder().name("윤서준").age(10).build(),
+//                ExampleMatcher.matchingAny());
+//        List<Member> members2 = memberRepository.findAll(example);
+//        for (Member m3 : members2) {
+//            log.info("{}", m3.getName());
+//        }
+//
+//        List<Object[]> memberStatsList = memberRepository.getMemberStatsObject();
+//        for (Object[] ob : memberStatsList) {
+//            String name = (String) ob[0];
+//            String email = (String) ob[1];
+//            Long count = (Long) ob[2];
+//            log.info("{} {} {}", name, email, count);
+//        }
+//
+//        log.info("{}", memberRepository.setMemberAge(50));
+//        log.info("{}", memberRepository.findAll());
+
+        var member1 = Member.builder()
                 .name("윤서준")
                 .email("SeojunYoon@hanbit.co.kr")
-                .age(10).build());
-        memberRepository.save(Member.builder()
+                .age(10).build();
+        log.info("save 윤서준");
+        memberRepository.save(member1);
+        log.info("saved {}", member1);
+
+        var member2 = Member.builder()
                 .name("윤광철")
                 .email("KwangcheolYoon@hanbit.co.kr")
-                .age(43).build());
+                .age(43).build();
+        log.info("save 윤광철");
+        memberRepository.save(member2);
+        log.info("saved {}", member2);
 
+        log.info("read 윤서준");
+        member1 = memberRepository.findById(member1.getId()).orElseThrow();
 
-        List<Member> m = memberRepository.findByName("윤광철");
-        for (int i = 0; i < m.size(); i++) {
-            log.info(m.get(i).getName());
-        }
+        log.info("update 윤서준");
+        member1.setAge(11);
+        memberRepository.save(member1);
+        log.info("updated {}", member1);
 
-        List<Member> members = memberRepository.searchByName("윤광철");
-        for (Member m2 : members) {
-            log.info(m2.getName());
-        }
+        log.info("update 윤광철");
+        memberRepository.save(member2);
+        log.info("updated {}", member2);
 
-        Example<Member> example = Example.of(
-                Member.builder().name("윤서준").age(10).build(),
-                ExampleMatcher.matchingAny());
-        List<Member> members2 = memberRepository.findAll(example);
-        for (Member m3 : members2) {
-            log.info("{}", m3.getName());
-        }
-
-        List<Object[]> memberStatsList = memberRepository.getMemberStatsObject();
-        for (Object[] ob : memberStatsList) {
-            String name = (String) ob[0];
-            String email = (String) ob[1];
-            Long count = (Long) ob[2];
-            log.info("{} {} {}", name, email, count);
-        }
+        log.info("애플리케이션 종료");
     }
 }
