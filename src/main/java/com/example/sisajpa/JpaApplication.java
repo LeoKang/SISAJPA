@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -31,6 +33,19 @@ public class JpaApplication implements ApplicationRunner {
         List<Member> m = memberRepository.findByName("윤광철");
         for (int i = 0; i < m.size(); i++) {
             log.info(m.get(i).getName());
+        }
+
+        List<Member> members = memberRepository.searchByName("윤광철");
+        for (Member m2 : members) {
+            log.info(m2.getName());
+        }
+
+        Example<Member> example = Example.of(
+                Member.builder().name("윤서준").age(10).build(),
+                ExampleMatcher.matchingAny());
+        List<Member> members2 = memberRepository.findAll(example);
+        for (Member m3 : members2) {
+            log.info("{}", m3.getName());
         }
     }
 }
