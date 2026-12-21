@@ -47,5 +47,13 @@ public class JpaApplication implements ApplicationRunner {
         for (Member m3 : members2) {
             log.info("{}", m3.getName());
         }
+
+        List<Object[]> memberStatsList = memberRepository.getMemberStatsObject();
+        for (Object[] ob : memberStatsList) {
+            String name = (String) ob[0];
+            String email = (String) ob[1];
+            Long count = (Long) ob[2];
+            log.info("{} {} {}", name, email, count);
+        }
     }
 }
